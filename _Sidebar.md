@@ -3,8 +3,8 @@
 - [[Resources]]
   - [[Entities]]
   - [[Models]]
-  - [[Sounds]]
   - [[Textures]]
+  - [[Sounds]]
 
 **Scripting**
 - [[Events]]
