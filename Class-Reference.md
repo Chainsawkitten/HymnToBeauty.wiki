@@ -60,23 +60,23 @@ The name of the entity.
 A light that is infinitely far away and thus casts parallel rays. Like the sun.
 
 ###Properties###
-`vec3 color`
+`vec3 color`  
 The light color.
 
-`float ambientCoefficient`
+`float ambientCoefficient`  
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
 ##Component::Lens##
 Used together with a Transform component to form a camera.
 
 ###Properties###
-`float fieldOfView`
+`float fieldOfView`  
 Field of view, in degrees.
 
-`float zNear`
+`float zNear`  
 Near plane.
 
-`float zFar`
+`float zFar`  
 Far plane.
 
 ##Component::Listener##
@@ -86,69 +86,69 @@ A sound receptor.
 Component providing movement.
 
 ###Properties###
-`vec3 velocity`
+`vec3 velocity`  
 Velocity (in meter/second).
 
-`float maxVelocity`
+`float maxVelocity`  
 Max velocity (in meter/second).
 
-`vec3 angularVelocity`
+`vec3 angularVelocity`  
 Angular velocity (in Hz).
 
-`float maxAngularVelocity`
+`float maxAngularVelocity`  
 Max angular velocity (in Hz).
 
-`vec3 acceleration`
+`vec3 acceleration`  
 Acceleration (in meter/second^2).
 
-`vec3 angularAcceleration`
+`vec3 angularAcceleration`  
 Angular acceleration (in Hz/second).
 
-`float velocityDragFactor`
+`float velocityDragFactor`  
 Friction factor. Describes the percentage of the velocity that is lost each second. 
 
-`float angularDragFactor`
+`float angularDragFactor`  
 Angular drag factor. Describes the percentage of the rotation that is lost each second. 
 
-`float gravityFactor`
+`float gravityFactor`  
 Gravity factor.
 
-`vec3 momentOfInertia`
+`vec3 momentOfInertia`  
 [Moment of inertia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia). Describes how hard it is to rotate an object.
 
 ##Component::PointLight##
 A light emanating from a singular position in space.
 
 ###Properties###
-`vec3 color`
+`vec3 color`  
 The light color.
 
-`float ambientCoefficient`
+`float ambientCoefficient`  
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
-`float attenuation`
+`float attenuation`  
 How fast the light loses intensity over distance.
 
-`float intensity`
+`float intensity`  
 Intensity.
 
 ##Component::SpotLight##
 Similar to a point light but only lights an angle around its direction.
 
 ###Properties###
-`vec3 color`
+`vec3 color`  
 The light color.
 
-`float ambientCoefficient`
+`float ambientCoefficient`  
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
-`float attenuation`
+`float attenuation`  
 How fast the light loses intensity over distance.
 
-`float intensity`
+`float intensity`  
 Intensity.
 
-`float coneAngle`
+`float coneAngle`  
 Angle of the cone (in degrees).
 
 ##Component::Transform##
