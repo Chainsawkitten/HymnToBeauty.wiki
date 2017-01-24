@@ -40,6 +40,9 @@ Near plane.
 `float zFar`
 Far plane.
 
+##Component::Listener##
+A sound receptor.
+
 ##Component::Transform##
 
 ###Properties###
