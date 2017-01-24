@@ -93,6 +93,25 @@ How fast the light loses intensity over distance.
 `float intensity`
 Intensity.
 
+##Component::SpotLight##
+Similar to a point light but only lights an angle around its direction.
+
+###Properties###
+`vec3 color`
+The light color.
+
+`float ambientCoefficient`
+Coefficient of ambient lighting (between 0.0 and 1.0).
+
+`float attenuation`
+How fast the light loses intensity over distance.
+
+`float intensity`
+Intensity.
+
+`float coneAngle`
+Angle of the cone (in degrees).
+
 ##Component::Transform##
 
 ###Properties###
