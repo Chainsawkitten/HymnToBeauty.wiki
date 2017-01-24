@@ -77,6 +77,22 @@ Gravity factor.
 `vec3 momentOfInertia`
 [Moment of inertia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia). Describes how hard it is to rotate an object.
 
+##Component::PointLight##
+A light emanating from a singular position in space.
+
+###Properties###
+`vec3 color`
+The light color.
+
+`float ambientCoefficient`
+Coefficient of ambient lighting (between 0.0 and 1.0).
+
+`float attenuation`
+How fast the light loses intensity over distance.
+
+`float intensity`
+Intensity.
+
 ##Component::Transform##
 
 ###Properties###
