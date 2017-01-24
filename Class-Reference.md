@@ -17,6 +17,16 @@ Get the entity's transform component, if it has any. Otherwise returns null.
 `string name`  
 The name of the entity.
 
+##Component::DirectionalLight##
+A light that is infinitely far away and thus casts parallel rays. Like the sun.
+
+###Properties###
+`vec3 color`
+The light color.
+
+`float ambientCoefficient`
+Coefficient of ambient lighting (between 0.0 and 1.0).
+
 ##Component::Transform##
 
 ###Properties###
