@@ -27,6 +27,19 @@ The light color.
 `float ambientCoefficient`
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
+##Component::Lens##
+Used together with a Transform component to form a camera.
+
+###Properties###
+`float fieldOfView`
+Field of view, in degrees.
+
+`float zNear`
+Near plane.
+
+`float zFar`
+Far plane.
+
 ##Component::Transform##
 
 ###Properties###
