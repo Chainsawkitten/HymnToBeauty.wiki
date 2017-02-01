@@ -46,15 +46,18 @@ Adds a spot light component to the entity.
 `Component::SpotLight@ GetSpotLight()`  
 Get the entity's spot light component, if it has any. Otherwise returns null.
 
-`Component::Transform@ AddTransform()`  
-Adds a transform component to the entity.
-
-`Component::Transform@ GetTransform()`  
-Get the entity's transform component, if it has any. Otherwise returns null.
-
 ###Properties###
 `string name`  
 The name of the entity.
+
+`vec3 position`  
+Position in the world.
+
+`vec3 scale`  
+Scale.
+
+`vec3 rotation`  
+Rotation (yaw, pitch, roll in degrees).
 
 ##Component::DirectionalLight##
 A light that is infinitely far away and thus casts parallel rays. Like the sun.
@@ -150,15 +153,3 @@ Intensity.
 
 `float coneAngle`  
 Angle of the cone (in degrees).
-
-##Component::Transform##
-
-###Properties###
-`vec3 position`  
-Position in the world.
-
-`vec3 scale`  
-Scale.
-
-`vec3 rotation`  
-Rotation (yaw, pitch, roll in degrees).
