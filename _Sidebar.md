@@ -1,7 +1,8 @@
 **Editor**
 - [[Hymns]]
 - [[Resources]]
-  - [[Entities]]
+  - [[Scenes]]
+    - [[Entities]]
   - [[Models]]
   - [[Textures]]
   - [[Sounds]]
