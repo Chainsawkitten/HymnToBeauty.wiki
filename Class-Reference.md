@@ -51,7 +51,7 @@ Get the entity's spot light component, if it has any. Otherwise returns null.
 The name of the entity.
 
 `vec3 position`  
-Position in the world.
+Position relative to the parent entity.
 
 `vec3 scale`  
 Scale.
