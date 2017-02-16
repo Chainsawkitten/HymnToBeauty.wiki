@@ -1,0 +1,3 @@
+Scenes are the meat of a hymn, and consist of a collection of entities arranged in a tree structure. Child entities are relative to their parent entities.
+
+The base of a scene is always a root entity that can't be deleted. To add child entities to the root, click on the "Add child" button. This entity can in turn have its own children that are relative to it (and so on). An entity can have any number of children.
