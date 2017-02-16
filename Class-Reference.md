@@ -70,7 +70,7 @@ The light color.
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
 ##Component::Lens##
-Used together with a Transform component to form a camera.
+A camera through which the world can be rendered.
 
 ###Properties###
 `float fieldOfView`  
