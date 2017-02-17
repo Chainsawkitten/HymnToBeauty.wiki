@@ -6,6 +6,7 @@
   - [[Models]]
   - [[Textures]]
   - [[Sounds]]
+  - [[Scripts]]
 
 **Scripting**
 - [[Events]]
