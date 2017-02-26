@@ -1,4 +1,4 @@
-Hymn to Beauty uses an Entity-Component system. Entities are the objects in the world. They, however, do not themselves contain any properties but are merely containers for components, which provide the relevant properties and behaviors. A camera, for example, is nothing more than an Entity containing a Transform component and a Lens component.
+Hymn to Beauty uses an Entity-Component system. Entities are the objects in the world. They, however, do themselves only contain a few basic properties (position, scale, rotation) and all other functionality is achieved by adding components to the entity. A camera, for example, is nothing more than an Entity containing a Lens component. A renderable 3D object is an entity containing Mesh and Material components. Add a Physics component to it and it can move around in the game world.
 
 To add a component to an entity, press on Add Component and select a component from the list of available ones. An entity can contain any combination of components but only one of each kind; it can not, for example, contain two Lens components.
 
