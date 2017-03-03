@@ -19,6 +19,9 @@ Add a new child called `name` to this entity.
 `Entity@ InstantiateScene(const string& name)`  
 Instantiate a scene as a child to this entity.
 
+`bool IsScene() const`  
+Get whether this entity is an instantiated scene.
+
 `Entity@ GetChild(const string& name) const`  
 Get child based on its name. Returns null if no child with that name was found.
 
