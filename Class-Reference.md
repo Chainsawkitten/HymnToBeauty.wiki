@@ -5,7 +5,7 @@ Refers to an entity in the scene. Contains various components.
 
 ###Methods###
 `void Kill()`  
-Kill the entity. A killed entity will be removed from the scene at the end of the frame.
+Kill the entity and its children. A killed entity will be removed from the scene at the end of the frame.
 
 `bool IsKilled() const`  
 Get whether the entity has been killed.
