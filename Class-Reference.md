@@ -13,6 +13,9 @@ Get whether the entity has been killed.
 `Entity@ GetParent() const`  
 Get the entity's parent entity if it has any. Otherwise returns null.
 
+`Entity@ AddChild(const string& name)`  
+Add a new child called `name` to this entity.
+
 `Component::DirectionalLight@ AddDirectionalLight()`  
 Adds a directional light component to the entity.
 
