@@ -7,4 +7,4 @@ Display `in` in the console.
 Get the entity for which the current script is executing.
 
 `void RegisterUpdate()`  
-Register the current entity to receive update events. (The `void Update()` function will be called each frame.)
+Register the current entity to receive update events. (The `void Update()` method will be called each frame.)
