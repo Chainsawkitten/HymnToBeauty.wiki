@@ -16,6 +16,9 @@ Get the entity's parent entity if it has any. Otherwise returns null.
 `Entity@ AddChild(const string& name)`  
 Add a new child called `name` to this entity.
 
+`Entity@ InstantiateScene(const string& name)`  
+Instantiate a scene as a child to this entity.
+
 `Component::DirectionalLight@ AddDirectionalLight()`  
 Adds a directional light component to the entity.
 
