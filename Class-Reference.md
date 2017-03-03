@@ -10,6 +10,9 @@ Kill the entity. A killed entity will be removed from the scene at the end of th
 `bool IsKilled() const`  
 Get whether the entity has been killed.
 
+`Entity@ GetParent() const`  
+Get the entity's parent entity if it has any. Otherwise returns null.
+
 `Component::DirectionalLight@ AddDirectionalLight()`  
 Adds a directional light component to the entity.
 
