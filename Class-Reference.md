@@ -55,6 +55,12 @@ Adds a point light component to the entity.
 `Component::PointLight@ GetPointLight()`  
 Get the entity's point light component, if it has any. Otherwise returns null.
 
+`Component::SoundSource@ AddSoundSource()`  
+Adds a sound source component to the entity.
+
+`Component::SoundSource@ GetSoundSource()`  
+Get the entity's sound source component, if it has any. Otherwise returns null.
+
 `Component::SpotLight@ AddSpotLight()`  
 Adds a spot light component to the entity.
 
@@ -149,6 +155,29 @@ How fast the light loses intensity over distance.
 
 `float intensity`  
 Intensity.
+
+## Component::SoundSource
+The source of a 3D positional sound.
+
+### Properties
+`float pitch`  
+The relative pitch of the sound.
+
+`float gain`  
+The volume of the sound.
+
+`bool loop`  
+Whether the sound should loop.
+
+### Methods
+`void Play()`  
+Play the sound.
+
+`void Pause()`  
+Pause the sound.
+
+`void Stop()`  
+Stop the sound.
 
 ## Component::SpotLight
 Similar to a point light but only lights an angle around its direction.
