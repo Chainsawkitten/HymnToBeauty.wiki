@@ -1,9 +1,9 @@
 The following classes can be used in scripts.
 
-##Entity##
+## Entity
 Refers to an entity in the scene. Contains various components.
 
-###Methods###
+### Methods
 `void Kill()`  
 Kill the entity and its children. A killed entity will be removed from the scene at the end of the frame.
 
@@ -61,7 +61,7 @@ Adds a spot light component to the entity.
 `Component::SpotLight@ GetSpotLight()`  
 Get the entity's spot light component, if it has any. Otherwise returns null.
 
-###Properties###
+### Properties
 `string name`  
 The name of the entity.
 
@@ -74,20 +74,20 @@ Scale.
 `vec3 rotation`  
 Rotation (yaw, pitch, roll in degrees).
 
-##Component::DirectionalLight##
+## Component::DirectionalLight
 A light that is infinitely far away and thus casts parallel rays. Like the sun.
 
-###Properties###
+### Properties
 `vec3 color`  
 The light color.
 
 `float ambientCoefficient`  
 Coefficient of ambient lighting (between 0.0 and 1.0).
 
-##Component::Lens##
+## Component::Lens
 A camera through which the world can be rendered.
 
-###Properties###
+### Properties
 `float fieldOfView`  
 Field of view, in degrees.
 
@@ -97,13 +97,13 @@ Near plane.
 `float zFar`  
 Far plane.
 
-##Component::Listener##
+## Component::Listener
 A sound receptor.
 
-##Component::Physics##
+## Component::Physics
 Component providing movement.
 
-###Properties###
+### Properties
 `vec3 velocity`  
 Velocity (in meter/second).
 
@@ -134,10 +134,10 @@ Gravity factor.
 `vec3 momentOfInertia`  
 [Moment of inertia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia). Describes how hard it is to rotate an object.
 
-##Component::PointLight##
+## Component::PointLight
 A light emanating from a singular position in space.
 
-###Properties###
+### Properties
 `vec3 color`  
 The light color.
 
@@ -150,10 +150,10 @@ How fast the light loses intensity over distance.
 `float intensity`  
 Intensity.
 
-##Component::SpotLight##
+## Component::SpotLight
 Similar to a point light but only lights an angle around its direction.
 
-###Properties###
+### Properties
 `vec3 color`  
 The light color.
 
