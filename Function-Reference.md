@@ -1,6 +1,6 @@
 The scripting language contains the following global functions:
 
-`void print(const string &in)`  
+`void print(const string& in)`  
 Display `in` in the console.
 
 `Entity@ GetEntity()`  
