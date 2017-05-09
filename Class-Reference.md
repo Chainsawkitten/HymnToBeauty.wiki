@@ -197,3 +197,10 @@ Intensity.
 
 `float coneAngle`  
 Angle of the cone (in degrees).
+
+## Hub
+Singleton class that holds all subsystems.
+
+### Properties
+`DebugDrawingManager@ debugDrawingManager`  
+The debug drawing manager.
