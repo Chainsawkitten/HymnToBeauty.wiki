@@ -11,3 +11,6 @@ Register the current entity to receive update events. (The `void Update()` metho
 
 `void SendMessage(Entity@ recipient, int type)`  
 Send a message to `recipient`. (The `void ReceiveMessage(int type)` method will be called.)
+
+`Hub@ Managers()`  
+Get a hub containing all the subsystems.
