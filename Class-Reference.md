@@ -204,3 +204,16 @@ Singleton class that holds all subsystems.
 ### Properties
 `DebugDrawingManager@ debugDrawingManager`  
 The debug drawing manager.
+
+## DebugDrawingManager
+Debug drawing facilities.
+
+### Methods
+`void AddPoint(const vec3& position, const vec3& color, float size, float duration = 0.0f, bool depthTesting = true)`  
+Add a point to the world.
+
+`void AddLine(const vec3& startPosition, const vec3& endPosition, const vec3& color, float width = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a line to the world.
+
+`void AddAxisAlignedBoundingBox(const vec3& minCoordinates, const vec3& maxCoordinates, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add an axis-aligned bounding box to the world.
