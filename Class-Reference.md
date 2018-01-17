@@ -10,6 +10,12 @@ Kill the entity and its children. A killed entity will be removed from the scene
 `bool IsKilled() const`  
 Get whether the entity has been killed.
 
+`void SetEnabled(bool enabled, bool recursive)`  
+Set whether the entity (and its children) should be enabled.
+
+`bool IsEnabled() const`  
+Get whether the entity is enabled.
+
 `Entity@ GetParent() const`  
 Get the entity's parent entity if it has any. Otherwise returns null.
 
@@ -25,44 +31,50 @@ Get whether this entity is an instantiated scene.
 `Entity@ GetChild(const string& name) const`  
 Get child based on its name. Returns null if no child with that name was found.
 
-`Component::DirectionalLight@ AddDirectionalLight()`  
-Adds a directional light component to the entity.
+`Entity@ GetChildFromIndex(int index) const`  
+Get child based on its index in child array. Returns null if no child with that name was found.
+
+`uint GetNumChildren() const`  
+Get the number of children the entity has.
+
+`void RotateYaw(float angle)`  
+Rotate the entity around the Y axis.
+
+`void RotatePitch(float angle)`  
+Rotate the entity around the X axis.
+
+`void RotateRoll(float angle)`  
+Rotate the entity around the Z axis.
+
+`void RotateAroundWorldAxis(float angle, const vec3& axis)`  
+Rotate quaternion style.
+
+`void SetWorldOrientation(quat orientation)`  
+Set the orientation in world space.
+
+`void SetLocalOrientation(quat orientation)`  
+Set the orientation in local space.
+
+`Component::AnimationController@ GetAnimationController()`  
+Get the entity's animation controller component, if it has any. Otherwise returns null.
 
 `Component::DirectionalLight@ GetDirectionalLight()`  
 Get the entity's directional light component, if it has any. Otherwise returns null.
 
-`Component::Lens@ AddLens()`  
-Adds a lens component to the entity.
-
 `Component::Lens@ GetLens()`  
 Get the entity's lens component, if it has any. Otherwise returns null.
-
-`Component::Listener@ AddListener()`  
-Adds a listener component to the entity.
 
 `Component::Listener@ GetListener()`  
 Get the entity's listener component, if it has any. Otherwise returns null.
 
-`Component::Physics@ AddPhysics()`  
-Adds a physics component to the entity.
-
-`Component::Physics@ GetPhysics()`  
-Get the entity's physics component, if it has any. Otherwise returns null.
-
-`Component::PointLight@ AddPointLight()`  
-Adds a point light component to the entity.
-
 `Component::PointLight@ GetPointLight()`  
 Get the entity's point light component, if it has any. Otherwise returns null.
 
-`Component::SoundSource@ AddSoundSource()`  
-Adds a sound source component to the entity.
+`Component::RigidBody@ GetRigidBody()`  
+Get the entity's rigid body component, if it has any. Otherwise returns null.
 
 `Component::SoundSource@ GetSoundSource()`  
 Get the entity's sound source component, if it has any. Otherwise returns null.
-
-`Component::SpotLight@ AddSpotLight()`  
-Adds a spot light component to the entity.
 
 `Component::SpotLight@ GetSpotLight()`  
 Get the entity's spot light component, if it has any. Otherwise returns null.
@@ -77,8 +89,24 @@ Position relative to the parent entity.
 `vec3 scale`  
 Scale.
 
-`vec3 rotation`  
-Rotation (yaw, pitch, roll in degrees).
+`quat rotation`  
+Rotation.
+
+## Component::AnimationController
+Animation controller is used for playing animations.
+
+### Methods
+`void SetBool(const string& name, bool value)`   
+Set bool in animation controller.
+
+`void SetFloat(const string& name, float value)`   
+Set float in animation controller.
+
+`bool GetBool(const string& name)`   
+Get bool in animation controller.
+
+`float GetFloat(const string& name)`   
+Get float in animation controller.
 
 ## Component::DirectionalLight
 A light that is infinitely far away and thus casts parallel rays. Like the sun.
@@ -106,40 +134,6 @@ Far plane.
 ## Component::Listener
 A sound receptor.
 
-## Component::Physics
-Component providing movement.
-
-### Properties
-`vec3 velocity`  
-Velocity (in meter/second).
-
-`float maxVelocity`  
-Max velocity (in meter/second).
-
-`vec3 angularVelocity`  
-Angular velocity (in Hz).
-
-`float maxAngularVelocity`  
-Max angular velocity (in Hz).
-
-`vec3 acceleration`  
-Acceleration (in meter/second^2).
-
-`vec3 angularAcceleration`  
-Angular acceleration (in Hz/second).
-
-`float velocityDragFactor`  
-Friction factor. Describes the percentage of the velocity that is lost each second. 
-
-`float angularDragFactor`  
-Angular drag factor. Describes the percentage of the rotation that is lost each second. 
-
-`float gravityFactor`  
-Gravity factor.
-
-`vec3 momentOfInertia`  
-[Moment of inertia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia). Describes how hard it is to rotate an object.
-
 ## Component::PointLight
 A light emanating from a singular position in space.
 
@@ -147,23 +141,20 @@ A light emanating from a singular position in space.
 `vec3 color`  
 The light color.
 
-`float ambientCoefficient`  
-Coefficient of ambient lighting (between 0.0 and 1.0).
-
 `float attenuation`  
 How fast the light loses intensity over distance.
 
 `float intensity`  
 Intensity.
 
+## Component::RigidBody
+Allows interacting with other physics components.
+
 ## Component::SoundSource
 The source of a 3D positional sound.
 
 ### Properties
-`float pitch`  
-The relative pitch of the sound.
-
-`float gain`  
+`float volume`  
 The volume of the sound.
 
 `bool loop`  
@@ -178,6 +169,9 @@ Pause the sound.
 
 `void Stop()`  
 Stop the sound.
+
+`bool IsPlaying()`
+Whether the sound is currently playing or not.
 
 ## Component::SpotLight
 Similar to a point light but only lights an angle around its direction.
@@ -205,6 +199,9 @@ Singleton class that holds all subsystems.
 `DebugDrawingManager@ debugDrawingManager`  
 The debug drawing manager.
 
+`RenderManager@ renderManager`  
+The render manager.
+
 ## DebugDrawingManager
 Debug drawing facilities.
 
@@ -215,5 +212,59 @@ Add a point to the world.
 `void AddLine(const vec3& startPosition, const vec3& endPosition, const vec3& color, float width = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
 Add a line to the world.
 
-`void AddAxisAlignedBoundingBox(const vec3& minCoordinates, const vec3& maxCoordinates, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
-Add an axis-aligned bounding box to the world.
+`void AddCuboid(const vec3& dimensions, const mat4& matrix, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a cuboid to the world.
+
+`void AddPlane(const vec3& centerPosition, const vec3& normal, const vec2& size, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a plane to the world.
+
+`void AddCircle(const vec3& position, const vec3& normal, float radius, const vec3& color, float lineWidth = 1.0, float duration = 0.0, bool depthTesting = true)`  
+Add a circle to the world.
+
+`void AddSphere(const vec3& position, float radius, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a sphere to the world.
+
+`void AddCylinder(float radius, float length, const mat4& matrix, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a cylinder to the world.
+
+`void AddCone(float radius, float height, const mat4& matrix, const vec3& color, float lineWidth = 1.0f, float duration = 0.0f, bool depthTesting = true)`  
+Add a cone to the world.
+
+## RenderManager
+Responsible for rendering the game world and all the post-processing effects.
+
+`void SetGamma(float gamma)`  
+Set the gamma correction value.
+
+`float GetGamma()`  
+Get the gamma correction value.
+
+`void SetFogApply(bool apply)`  
+Set whether to apply the fog shader.
+
+`bool GetFogApply()`  
+Get whether to apply the fog shader.
+
+`void SetFogDensity(float density)`  
+Set the density of the fog.
+
+`float GetFogDensity()`  
+Get the density of the fog.
+
+`void SetFogColor(const vec3& color)`  
+Set fog color.
+
+`vec3 GetFogColor()`  
+Get fog color.
+
+`void SetColorFilterApply(bool apply)`  
+Set whether to apply the color filter.
+
+`vec3 GetColorFilterColor()`  
+Get the color blended with the screen.
+
+`void SetDitherApply(bool)`  
+Set whether to use dithering.
+
+`bool GetDitherApply()`  
+Get whether dithering is used.
